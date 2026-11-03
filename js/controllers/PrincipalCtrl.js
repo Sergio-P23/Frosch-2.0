@@ -55,9 +55,8 @@ angular.module('Frosch')
             $timeout.cancel(revelarTimer);
             $timeout.cancel(limpiarTimer);
             $timeout.cancel(destelloTimer);
-            $scope.objetivoActivo = objetivo.id;
-            $scope.objetivoDestello = objetivo.id;
-            destelloTimer = $timeout(function () { $scope.objetivoDestello = null; }, 750);
+            $scope.objetivoActivo = null;
+            $scope.objetivoDestello = null;
             $scope.ruletaGirando = objetivo.variante === 'ruleta';
             $scope.ruletaRevelando = false;
             $scope.mostrarAnuncioTurno = false;
@@ -71,6 +70,9 @@ angular.module('Frosch')
                 }, 60);
             }
             revelarTimer = $timeout(function () {
+                $scope.objetivoActivo = objetivo.id;
+                $scope.objetivoDestello = objetivo.id;
+                destelloTimer = $timeout(function () { $scope.objetivoDestello = null; }, 750);
                 if ($scope.ruletaGirando)
                     $scope.ruletaRevelando = true;
                 if ($scope.ruletaGirando)

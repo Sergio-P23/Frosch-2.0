@@ -5,13 +5,13 @@
         <div class="marco-arcade" aria-hidden="true"></div>
         <img class="arte-tablero" src="assets/img/tablero-festivo.png" alt="Ranas, botellas y tablero de ruleta">
         <div class="confeti" aria-hidden="true"><i ng-repeat="i in confeti track by $index" ng-style="{'left': i.left + '%', 'animation-delay': '-' + i.delay + 's'}"></i></div>
-        <section class="panel-jugadores" ng-class="{muchosJugadores: jugadores.length > 4, pocosJugadores: jugadores.length <= 2}">
+        <section class="panel-jugadores" ng-class="{muchosJugadores: jugadores.length > 4, cincoJugadores: jugadores.length === 5, masDeCinco: jugadores.length > 5, pocosJugadores: jugadores.length <= 2}">
             <jugador ng-repeat="jugador in jugadores" jugador="jugador" maximo="config.puntos"
                      ng-click="cambiarTurno(jugador.numero)"></jugador>
         </section>
 
         <section class="tablero-rana" ng-class="{puntuando: puntajeActualizado}">
-            <div class="ruleta-tablero" aria-hidden="true"><span>R</span></div>
+            <div class="ruleta-tablero" aria-hidden="true"></div>
             <div class="objetivos-tablero">
                 <button ng-repeat="objetivo in config.configuracion.tablero track by objetivo.id"
                         class="objetivo objetivo-{{objetivo.tipo}} objetivo-{{objetivo.variante}} objetivo-{{objetivo.id}}"
@@ -22,6 +22,7 @@
                 </button>
             </div>
         </section>
+        <img class="objetivos-frente" src="assets/img/objetivos-frente.png" alt="" aria-hidden="true">
 
         <div class="impacto-puntos" ng-if="ultimoPuntaje" aria-live="polite">
             <img ng-if="ultimoPuntaje.tipo === 'botella'" src="assets/img/botella-premio.svg" alt="" aria-hidden="true">
