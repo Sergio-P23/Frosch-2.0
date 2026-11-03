@@ -2956,6 +2956,7 @@ button.inicio {
 
 /* El marco y la cifra se ajustan al espacio disponible sin desbordarse. */
 .panel-jugadores .marcador-jugador {
+  position: relative;
   flex: 0 0 auto;
   min-width: 0;
   align-self: center;
@@ -2975,26 +2976,28 @@ button.inicio {
 
 .panel-jugadores .marcador-jugador strong {
   position: absolute;
-  top: 43%;
-  left: 6%;
+  /* Centro de la ventana iluminada, justo debajo del rótulo PUNTOS. */
+  top: 51%;
+  left: 50%;
   z-index: 3;
   display: block;
-  width: 88%;
+  width: 90%;
   padding: 0;
-  font-size: 3vw;
+  font-size: clamp(1.15rem, 4.6vw, 3.4rem);
   line-height: 1;
   letter-spacing: -.06em;
   text-align: center;
   overflow: hidden;
   color: #fff7d6;
+  transform: translate(-50%, -50%);
 }
 
 .panel-jugadores .marcador-jugador.puntajeMedio strong {
-  font-size: 2.5vw;
+  font-size: clamp(1rem, 3.6vw, 2.8rem);
 }
 
 .panel-jugadores .marcador-jugador.puntajeLargo strong {
-  font-size: 1.8vw;
+  font-size: clamp(.9rem, 2.7vw, 2rem);
 }
 
 /* En filas de 2–4 jugadores, separa visualmente el marco del puntaje del borde derecho. */
