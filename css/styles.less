@@ -1726,6 +1726,35 @@ button.inicio {
   filter: drop-shadow(0 0 1vw #21f5b9);
 }
 
+.impacto-puntos .premio-200-impacto {
+  width: 28vw;
+  max-width: 42vw;
+  max-height: 48vh;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 1.2vw rgba(255, 176, 32, .85));
+  transform-origin: center center;
+  animation: animate__flipInX .65s both;
+}
+
+.impacto-puntos .premio-200-impacto.premio-200-saliendo {
+  animation: animate__flipOutX .5s both;
+}
+
+@keyframes animate__flipInX {
+  0% { transform: perspective(400px) rotate3d(1, 0, 0, 90deg); opacity: 0; }
+  40% { transform: perspective(400px) rotate3d(1, 0, 0, -20deg); }
+  60% { transform: perspective(400px) rotate3d(1, 0, 0, 10deg); opacity: 1; }
+  80% { transform: perspective(400px) rotate3d(1, 0, 0, -5deg); }
+  100% { transform: perspective(400px); }
+}
+
+@keyframes animate__flipOutX {
+  0% { transform: perspective(400px); }
+  30% { transform: perspective(400px) rotate3d(1, 0, 0, -20deg); opacity: 1; }
+  100% { transform: perspective(400px) rotate3d(1, 0, 0, 90deg); opacity: 0; }
+}
+
 /* Ruleta neón de ocho sectores con frenado y revelación del premio. */
 .ruleta-tablero {
   left: 50%;
@@ -2977,9 +3006,9 @@ button.inicio {
 .panel-jugadores .marcador-jugador strong {
   position: absolute;
   /* Ocupa la ventana numérica bajo PUNTOS; flex centra el texto sin depender de transforms. */
-  top: 34%;
+  top: 24%;
   right: 0;
-  bottom: 8%;
+  bottom: 16%;
   left: 0;
   z-index: 3;
   display: flex;
@@ -3008,9 +3037,9 @@ button.inicio {
 
 /* La variante de dos columnas define su propio tamaño; conserva el mismo centrado y fallback. */
 .panel-jugadores.masDeCinco .marcador-jugador strong {
-  top: 34%;
+  top: 24%;
   right: 0;
-  bottom: 8%;
+  bottom: 16%;
   left: 0;
   display: flex;
   align-items: center;
@@ -3045,4 +3074,24 @@ button.inicio {
 /* En filas de 2–4 jugadores, separa visualmente el marco del puntaje del borde derecho. */
 .panel-jugadores:not(.muchosJugadores):not(.cincoJugadores) .marcador-jugador {
   transform: translateX(-3.5vw) !important;
+}
+
+/* Con cinco o seis jugadores, tres filas más altas ocupan el espacio libre del panel. */
+.panel-jugadores.filasTresJugadores {
+  top: 5vh;
+  height: 60vh;
+  max-height: 60vh;
+}
+
+.panel-jugadores.filasTresJugadores .jugador {
+  height: 18.8vh;
+  margin: .25vh 0;
+}
+
+.panel-jugadores.filasTresJugadores .jugador .avatar {
+  height: 14vh;
+}
+
+.panel-jugadores.filasTresJugadores .marcador-jugador {
+  height: 12vh;
 }

@@ -36,8 +36,10 @@ angular.module('Frosch')
         var giroTimer;
         var anuncioTimer;
         var destelloTimer;
+        var premio200Timer;
         var teclasHoyoPresionadas = {};
         var valoresRuleta = [20, 25, 40, 50, 100, 150, 200, 500];
+        $scope.premio200Saliendo = false;
 
         function anunciarTurno() {
             $timeout.cancel(anuncioTimer);
@@ -55,6 +57,8 @@ angular.module('Frosch')
             $timeout.cancel(revelarTimer);
             $timeout.cancel(limpiarTimer);
             $timeout.cancel(destelloTimer);
+            $timeout.cancel(premio200Timer);
+            $scope.premio200Saliendo = false;
             $scope.objetivoActivo = null;
             $scope.objetivoDestello = null;
             $scope.ruletaGirando = objetivo.variante === 'ruleta';
@@ -79,6 +83,11 @@ angular.module('Frosch')
                     premioAudio.play();
                 $scope.puntajeActualizado = true;
                 $scope.ultimoPuntaje = objetivo;
+                if (objetivo.id === 14) {
+                    premio200Timer = $timeout(function () {
+                        $scope.premio200Saliendo = true;
+                    }, 850);
+                }
             }, $scope.ruletaGirando ? 1900 : 0);
             limpiarTimer = $timeout(function () {
                 $scope.puntajeActualizado = false;
@@ -100,6 +109,7 @@ angular.module('Frosch')
             $timeout.cancel(giroTimer);
             $timeout.cancel(anuncioTimer);
             $timeout.cancel(destelloTimer);
+            $timeout.cancel(premio200Timer);
             window.removeEventListener('keydown', teclaHoyoDown, true);
             window.removeEventListener('keyup', teclaHoyoUp, true);
             window.removeEventListener('blur', limpiarTeclasHoyo);
@@ -128,6 +138,8 @@ angular.module('Frosch')
                     var siguienteEstado = chico.jugadorActual.monona ? 'jugar.chico.principal.monona' : 'jugar.chico.principal.ganaste';
                     if (objetivo.variante === 'ruleta')
                         finTimer = $timeout(function () { $state.go(siguienteEstado); }, 3800);
+                    else if (objetivo.id === 14)
+                        finTimer = $timeout(function () { $state.go(siguienteEstado); }, 1500);
                     else
                         $state.go(siguienteEstado);
                 }
